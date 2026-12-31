@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#1f4a63" />
+<title>Musée</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d85a7b' d='M16 28S3 20 3 11a7 7 0 0 1 13-3.600A7 7 0 0 1 29 11c0 9-13 17-13 17z'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-Bmf4NRxC.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/jetons-D-vEMJoh.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-WXNKD1cb.css">
+</head>
+<body>
+<canvas id="vue" aria-hidden="true"></canvas>
+
+<section id="accueil">
+  <p id="a-date"></p>
+  <p class="main" id="a-pour"></p>
+  <h1 id="a-titre"></h1>
+  <p id="a-texte"></p>
+  <button class="bouton" id="entrer" disabled></button>
+</section>
+
+<h2 id="piece" aria-live="polite" hidden></h2>
+<div id="haut">
+  <button class="discret" id="plan-ouvrir" hidden></button>
+  <button class="discret" id="auto" hidden></button>
+  <button class="discret" id="passer" hidden></button>
+  <button class="discret" id="suite-maison" hidden></button>
+  <button class="rond" id="son" hidden></button>
+</div>
+
+<div id="jetons" role="status" hidden><i aria-hidden="true"></i><b>0</b><span id="j-tours" hidden></span><p id="j-dit" hidden></p></div>
+<div id="penombre" aria-hidden="true"></div>
+<div id="bas">
+  <button class="bouton" id="enveloppe" hidden><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20v14H2zM2 2l10 8L22 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span></span></button>
+  <button class="bouton" id="surprise" hidden></button>
+  <button id="legende" hidden><b></b><span></span><em></em></button>
+  <p id="replique" aria-live="polite" hidden></p>
+  <p id="aide" hidden></p>
+  <div id="commandes" hidden>
+    <div class="zone"><div id="manche" class="manche" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M12 4l-3 3M12 4l3 3M12 20l-3-3M12 20l3-3M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></i></div></div>
+    <div id="fleches"><button class="rond" id="avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rond" id="apres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="zone"><div id="oeil" class="manche" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z" fill="none" stroke="#fff" stroke-width="1.800"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i></div></div>
+  </div>
+</div>
+
+<section id="question" role="dialog" aria-modal="true" aria-labelledby="q-texte" hidden>
+  <svg id="mascotte" viewBox="0 0 120 108" aria-hidden="true">
+    <path fill="#e77c96" d="M60 102S8 70 8 36A27 27 0 0 1 60 25 27 27 0 0 1 112 36c0 34-52 66-52 66z"/>
+    <g class="yeux" fill="#3a1c27"><ellipse cx="44" cy="46" rx="5" ry="7"/><ellipse cx="76" cy="46" rx="5" ry="7"/></g>
+    <path class="content" d="M49 60q11 11 22 0" fill="none" stroke="#3a1c27" stroke-width="4" stroke-linecap="round"/>
+    <path class="triste" d="M50 67q10-9 20 0" fill="none" stroke="#3a1c27" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <h2 id="q-texte" aria-live="polite"></h2>
+  <p id="q-suite" hidden></p>
+  <div id="reponses" hidden></div>
+  <div id="choix">
+    <button id="oui"></button>
+    <button id="non"></button>
+  </div>
+  <div id="libre" hidden><label for="lb-mots" id="lb-texte"></label><textarea id="lb-mots" rows="3"></textarea><div id="lb-rappel" hidden><span></span><button class="discret"></button></div><div id="lb-envoi" hidden><a class="bouton" id="lb-envoyer" target="_blank" rel="noopener"></a><small id="lb-aide"></small><button class="lien" id="lb-copier"></button></div></div>
+  <button class="bouton" id="continuer" hidden></button>
+</section>
+
+<section id="visite" hidden>
+  <p id="v-texte" aria-live="polite"></p>
+  <div><button class="discret" id="v-avant"></button><button class="bouton" id="v-apres"></button><button class="discret" id="v-sortir"></button></div>
+</section>
+
+<section id="cadeau" role="dialog" aria-modal="true" aria-labelledby="c-titre" hidden>
+  <div>
+    <h2 id="c-titre"></h2>
+    <p id="c-texte" aria-live="polite"></p>
+    <div id="bons"></div>
+    <button class="bouton" id="c-fermer"></button>
+  </div>
+</section>
+
+<section id="livres" role="dialog" aria-modal="true" aria-labelledby="lv-titre" hidden>
+  <div><h2 id="lv-titre"></h2><p id="lv-aide" aria-live="polite"></p><div id="lv-corps"></div>
+  <div class="lv-pied"><button class="bouton" id="lv-oui"></button><button class="discret" id="lv-autres"></button></div></div>
+</section>
+
+<section id="plan" role="dialog" aria-modal="true" aria-labelledby="p-titre" hidden>
+  <div><h2 id="p-titre"></h2><p id="p-texte"></p><div id="p-liste"></div><div id="p-lettres"></div><button class="discret" id="p-fermer"></button></div>
+</section>
+
+<section id="lettre" role="dialog" aria-modal="true" aria-labelledby="l-titre" hidden>
+  <div class="feuille" tabindex="0">
+    <p id="l-repere" class="repere" hidden></p>
+    <h2 id="l-titre"></h2>
+    <div id="l-corps"></div>
+    <p id="l-signature" class="main"></p>
+    <div class="pied-lettre"><button class="bouton" id="revoir"></button></div>
+  </div>
+</section>
+
+<section id="grand" role="dialog" aria-modal="true" hidden>
+  <figure><div id="g-media"></div><figcaption></figcaption></figure>
+  <button class="discret" id="g-fermer"></button>
+</section>
+
+<section id="fin" hidden>
+  <div id="f-lots" hidden></div>
+  <p id="f-texte" aria-live="polite"></p>
+  <div id="f-boutons"></div>
+</section>
+
+<div id="voile" aria-hidden="true"></div>
+</body>
+</html>

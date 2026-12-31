@@ -1,0 +1,25 @@
+server {
+  listen ${PORT};
+  root /usr/share/nginx/html;
+  server_tokens off;
+  access_log off;
+  absolute_redirect off;
+
+  add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
+  add_header Referrer-Policy "no-referrer" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Cache-Control $cache always;
+
+  gzip on;
+  gzip_types text/css application/javascript;
+
+  location = /sante { return 200 "ok"; }
+  location / { try_files $uri $uri/ =404; }
+}
+
+# Les fichiers de /assets/ et /d/ changent de nom à chaque version ; la page, elle, doit toujours être relue.
+map $uri $cache {
+  default    "no-cache";
+  ~^/assets/ "public, max-age=31536000, immutable";
+  ~^/d/      "public, max-age=86400";
+}
