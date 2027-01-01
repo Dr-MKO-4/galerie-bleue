@@ -18,7 +18,43 @@
    ]
   },
   {
-   "source": "/d/(.*)",
+   "source": "/",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache, max-age=0, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/index.html",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache, max-age=0, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/version.json",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache, max-age=0, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/d/0",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache, max-age=0, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/d/([0-9a-f]{12})",
    "headers": [
     {
      "key": "Cache-Control",
