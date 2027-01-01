@@ -11,9 +11,9 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/icone-BCVP2Ts-.svg" />
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icone-180-CxiGs7_S.png" />
 <meta name="apple-mobile-web-app-title" content="Musée" />
-  <script type="module" crossorigin src="./assets/index-BZpnslJr.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/jetons-Dw1hgHFv.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DG8OVTjw.css">
+  <script type="module" crossorigin src="./assets/index-D2bnrixb.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/tirage-mVrToz8V.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-D0P2QMRt.css">
 </head>
 <body>
 <canvas id="vue" aria-hidden="true"></canvas>
@@ -26,6 +26,7 @@
   <p id="a-texte">Un instant, ça arrive…</p>
   <button class="bouton" id="entrer" disabled>Ça charge…</button>
   <p id="a-lent" hidden>La connexion est lente. Garde la page ouverte, ou <button class="lien" type="button">recharge</button>.</p>
+  <button class="discret" id="a-roue" hidden></button>
   <div id="a-reprise" hidden><button class="bouton"></button><button class="discret"></button></div>
   <small id="a-essai" hidden>Mode essai : rien n’est envoyé.</small>
 </section>
@@ -116,6 +117,10 @@
 <section id="grand" role="dialog" aria-modal="true" hidden>
   <figure><div id="g-media"></div><figcaption></figcaption></figure>
   <button class="discret" id="g-fermer"></button>
+</section>
+
+<section id="lot" role="dialog" aria-modal="true" aria-labelledby="lo-nom" hidden>
+  <div><div id="lo-photo"></div><h2 id="lo-nom"></h2><p id="lo-texte"></p><button class="bouton"></button></div>
 </section>
 
 <section id="fin" hidden>
